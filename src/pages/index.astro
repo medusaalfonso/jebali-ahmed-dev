@@ -1,0 +1,234 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			:root {
+				--accent: #a855f7;
+				--accent-light: #d8b4fe;
+				--background: #050505;
+				--card-bg: #0d0d12;
+				--glass-border: rgba(168, 85, 247, 0.2);
+			}
+			body {
+				background-color: var(--background);
+				background-image: 
+					radial-gradient(circle at 50% -10%, #1e1033 0%, transparent 50%),
+					radial-gradient(circle at 0% 0%, #0c061a 0%, transparent 30%);
+				color: #e2e8f0;
+				font-family: 'Inter', system-ui, sans-serif;
+				margin: 0;
+				overflow-x: hidden;
+			}
+			main {
+				width: 100%;
+				max-width: 900px;
+				margin: auto;
+				padding: 6em 1.5em;
+			}
+
+			/* --- HERO SECTION --- */
+			.hero {
+				padding: 2rem 0 4rem;
+				text-align: center;
+			}
+			.profile-pic {
+				width: 160px;
+				height: 160px;
+				border-radius: 50%;
+				border: 2px solid var(--accent);
+				margin-bottom: 2rem;
+				box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+				object-fit: cover;
+				animation: float 6s ease-in-out infinite;
+			}
+			@keyframes float {
+				0%, 100% { transform: translateY(0px); }
+				50% { transform: translateY(-15px); }
+			}
+			.hero h1 {
+				font-size: clamp(3rem, 10vw, 5rem);
+				font-weight: 900;
+				letter-spacing: -2px;
+				margin: 0;
+				background: linear-gradient(to bottom, #fff 30%, var(--accent-light));
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+			.social-icons {
+				display: flex;
+				justify-content: center;
+				gap: 3rem;
+				margin-top: 2.5rem;
+			}
+			.social-icons a {
+				color: #94a3b8;
+				font-size: 2.5rem;
+				transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+				text-decoration: none;
+				display: inline-block;
+			}
+			.social-icons a:hover {
+				transform: scale(1.3) translateY(-5px);
+				filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.8));
+			}
+			.social-icons a:hover .fa-facebook { color: #1877F2; }
+			.social-icons a:hover .fa-instagram { color: #E4405F; }
+			.social-icons a:hover .fa-telegram { color: #24A1DE; }
+
+			/* --- GRID & CARDS --- */
+			.section-title {
+				font-size: 0.8rem;
+				text-transform: uppercase;
+				letter-spacing: 0.2em;
+				color: var(--accent);
+				font-weight: 700;
+				margin: 5rem 0 2rem;
+				display: block;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 1.5rem;
+			}
+			.card {
+				background: var(--card-bg);
+				border: 1px solid var(--glass-border);
+				padding: 2rem;
+				border-radius: 16px;
+				transition: all 0.3s ease;
+			}
+			.card:hover {
+				border-color: var(--accent);
+				transform: translateY(-5px);
+				box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+			}
+			.card h3 {
+				margin: 0 0 0.75rem;
+				font-size: clamp(1.2rem, 4vw, 1.5rem);
+				color: #fff;
+				overflow-wrap: break-word;
+			}
+			.card p { color: #94a3b8; line-height: 1.6; margin: 0; }
+			.tag {
+				font-size: 0.7rem;
+				background: rgba(168, 85, 247, 0.1);
+				color: var(--accent-light);
+				padding: 4px 10px;
+				border-radius: 6px;
+				margin-top: 1.5rem;
+				display: inline-block;
+				border: 1px solid rgba(168, 85, 247, 0.2);
+			}
+
+			/* --- SKILLS SECTION --- */
+			.skills-container {
+				display: flex;
+				flex-direction: column;
+				gap: 1.5rem;
+			}
+			.skill-row { width: 100%; }
+			.skill-info {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 0.5rem;
+				font-size: 0.9rem;
+			}
+			.skill-bar-bg {
+				width: 100%;
+				height: 8px;
+				background: #1a1a24;
+				border-radius: 99px;
+				overflow: hidden;
+				border: 1px solid var(--glass-border);
+			}
+			.skill-bar-fill {
+				height: 100%;
+				background: linear-gradient(90deg, var(--accent), var(--accent-light));
+				box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+				border-radius: 99px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<section class="hero" data-aos="fade-up">
+				<img src="/me.jpg" alt="Jebali Ahmed" class="profile-pic" />
+				<h1>JEBALI AHMED</h1>
+				<div class="social-icons">
+					<a href="#" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+					<a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+					<a href="#" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+				</div>
+			</section>
+
+			<span class="section-title">Technical Proficiency</span>
+			<div class="skills-container">
+				<div class="skill-row" data-aos="fade-right">
+					<div class="skill-info"><span>Developing</span><span style="color:var(--accent-light)">Above Mid</span></div>
+					<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 75%"></div></div>
+				</div>
+				<div class="skill-row" data-aos="fade-right" data-aos-delay="100">
+					<div class="skill-info"><span>Video Editing</span><span style="color:#94a3b8">Mid Good</span></div>
+					<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 55%"></div></div>
+				</div>
+				<div class="skill-row" data-aos="fade-right" data-aos-delay="200">
+					<div class="skill-info"><span>Script Writing</span><span style="color:#94a3b8">Mid Good</span></div>
+					<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 50%"></div></div>
+				</div>
+				<div class="skill-row" data-aos="fade-right" data-aos-delay="300">
+					<div class="skill-info"><span>Automation & Bots</span><span style="color:var(--accent-light)">Expert</span></div>
+					<div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%"></div></div>
+				</div>
+			</div>
+
+			<span class="section-title">Core Services</span>
+			<div class="grid">
+				<div class="card" data-aos="zoom-in" data-aos-delay="100">
+					<h3>Python Automation</h3>
+					<p>Building high-performance Telegram bots and automated workflows.</p>
+					<div class="tag">Backend & APIs</div>
+				</div>
+				<div class="card" data-aos="zoom-in" data-aos-delay="200">
+					<h3>Web Development</h3>
+					<p>Crafting fast, secure sites using modern frameworks like Astro.</p>
+					<div class="tag">Frontend</div>
+				</div>
+				<div class="card" data-aos="zoom-in" data-aos-delay="300">
+					<h3>Hardware Systems</h3>
+					<p>From PC builds to electronic diagnostics—solving technical problems.</p>
+					<div class="tag">DIY & Hardware</div>
+				</div>
+			</div>
+
+			<span class="section-title">Featured Projects</span>
+			<div class="grid">
+				<div class="card" data-aos="fade-up">
+					<h3>Admin Management Bot</h3>
+					<p>Customized Telegram security suite with localized interfaces.</p>
+					<div class="tag">Python / SQLite</div>
+				</div>
+				<div class="card" data-aos="fade-up" data-aos-delay="100">
+					<h3>Private Content Portal</h3>
+					<p>Secure, authenticated streaming interface hosted on Cloudflare.</p>
+					<div class="tag">Edge Computing</div>
+				</div>
+				<div class="card" data-aos="fade-up" data-aos-delay="200">
+					<h3>Network Interceptor</h3>
+					<p>Developing tools for traffic debugging using mitmproxy.</p>
+					<div class="tag">Security</div>
+				</div>
+			</div>
+		</main>
+
+		<script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+		<script is:inline>
+			AOS.init({ duration: 800, once: true });
+		</script>
+	</body>
+</html>
